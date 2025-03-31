@@ -18,7 +18,6 @@ from betsi.plotting import create_matrix_plot,regression_diagnostics_plots
 from betsi.utils import *
 from pprint import pprint
 from scipy.interpolate import splrep, pchip_interpolate
-matplotlib.use('Qt5Agg')
 
 ##NITROGEN_RADIUS = 1.62E-19
 ##NITROGEN_MOL_VOL = 44.64117195
