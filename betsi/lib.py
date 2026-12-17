@@ -80,7 +80,8 @@ class BETResult:
         self.rouq5 = zero_matrix(num_points)
         
         #Corresponding pressure matrix
-        self.corresponding_pressure = zero_matrix(num_points)
+        # FXC -- next line unused, comment out
+        # self.corresponding_pressure = zero_matrix(num_points)
         self.corresponding_pressure_pchip = zero_matrix(num_points)
 
         # Fill all the matrices
@@ -156,10 +157,11 @@ class BETResult:
 
                 # ROUQUEROL CRITERIA 3. Pressure corresponding to Nm should lie in linear range
                 self.calc_pressure[i, j] = 1. / (np.sqrt(self.c[i, j]) + 1)
-                opt_res = minimize(fun=distance_to_interpolation,
-                                   x0=self.calc_pressure[i, j],
-                                   args=(self.nm[i, j]))
-                self.corresponding_pressure[i,j] = opt_res.x.item()
+                # FXC -- next lines unused, comment out
+                # opt_res = minimize(fun=distance_to_interpolation,
+                #                    x0=self.calc_pressure[i, j],
+                #                    args=(self.nm[i, j]))
+                # self.corresponding_pressure[i,j] = opt_res.x.item()
                 opt_res_pchip = minimize(fun=distance_to_pchip,x0=self.calc_pressure[i, j], args=(self.nm[i, j]))
                 self.corresponding_pressure_pchip[i,j] = opt_res_pchip.x.item()
                 
