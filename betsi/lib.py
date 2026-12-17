@@ -129,7 +129,7 @@ class BETResult:
                 if len(residuals):
                     r2 = 1. - residuals / \
                         (self.linear_y[i:j].size * self.linear_y[i:j].var())
-                    self.fit_rsquared[i, j - 1] = r2
+                    self.fit_rsquared[i, j - 1] = r2.item()
 
                 # Set the linearised BET parameters from the fit.
                 self.fit_intercept[i, j - 1] = params[0]
@@ -160,9 +160,9 @@ class BETResult:
                 opt_res = minimize(fun=distance_to_interpolation,
                                    x0=self.calc_pressure[i, j],
                                    args=(self.nm[i, j]))
-                self.corresponding_pressure[i,j] = opt_res.x
+                self.corresponding_pressure[i,j] = opt_res.x.item()
                 opt_res_pchip = minimize(fun=distance_to_pchip,x0=self.calc_pressure[i, j], args=(self.nm[i, j]))
-                self.corresponding_pressure_pchip[i,j] = opt_res_pchip.x
+                self.corresponding_pressure_pchip[i,j] = opt_res_pchip.x.item()
                 
                 
                 if not pressure[i] < self.corresponding_pressure_pchip[i,j] < pressure[j]:
